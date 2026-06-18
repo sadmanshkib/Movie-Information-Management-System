@@ -1,0 +1,2 @@
+Error: Could not find or load main class C:\Projects\J2EE_Class\MovieApp
+Caused by: java.lang.ClassNotFoundException: C:\Projects\J2EE_Class\MovieApp

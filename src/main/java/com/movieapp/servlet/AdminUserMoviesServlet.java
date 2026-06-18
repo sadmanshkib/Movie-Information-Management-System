@@ -1,0 +1,37 @@
+package com.movieapp.servlet;
+
+import com.movieapp.service.MovieService;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
+import java.io.IOException;
+import java.util.List;
+
+@WebServlet("/admin/UserMovies")
+public class AdminUserMoviesServlet extends HttpServlet {
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        HttpSession session = req.getSession(false);
+        if (session == null || session.getAttribute("role") == null || !"Admin".equalsIgnoreCase((String)session.getAttribute("role"))) {
+            resp.sendRedirect(req.getContextPath() + "/admin.jsp");
+            return;
+        }
+
+        String username = req.getParameter("username");
+        if (username == null || username.isBlank()) {
+            req.setAttribute("error", "Missing username");
+            req.getRequestDispatcher("AdminDashboard").forward(req, resp);
+            return;
+        }
+
+        MovieService ms = new MovieService();
+        List<?> movies = ms.getAllMovies(username);
+        req.setAttribute("movies", movies);
+        req.setAttribute("viewingUser", username);
+        // reuse showMovies.jsp to display list
+        req.getRequestDispatcher(req.getContextPath() == null ? "showMovies.jsp" : "/showMovies.jsp").forward(req, resp);
+    }
+}
