@@ -1,39 +1,58 @@
+# Maven build output
 target/
+*.war
+*.ear
+*.jar
 !.mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
-.kotlin
 
-### IntelliJ IDEA ###
-.idea/modules.xml
-.idea/jarRepositories.xml
-.idea/compiler.xml
-.idea/libraries/
-*.iws
+# Java build artifacts
+*.class
+*.log
+
+# Local web deployment output
+/WEB-INF/classes/
+/WEB-INF/lib/
+/META-INF/
+
+# Runtime and database files
+derby-server*.log
+*.db
+*.mv.db
+*.trace.db
+*.lock.db
+
+# Environment and local configuration
+.env
+.env.*
+*.local
+
+# IntelliJ IDEA
+.idea/
 *.iml
+*.iws
 *.ipr
 
-### Eclipse ###
-.apt_generated
+# Eclipse
+.apt_generated/
 .classpath
 .factorypath
 .project
-.settings
+.settings/
 .springBeans
-.sts4-cache
+.sts4-cache/
 
-### NetBeans ###
+# NetBeans
 /nbproject/private/
 /nbbuild/
 /dist/
 /nbdist/
 /.nb-gradle/
 build/
-!**/src/main/**/build/
-!**/src/test/**/build/
 
-### VS Code ###
+# VS Code
 .vscode/
 
-### Mac OS ###
+# OS files
 .DS_Store
+Thumbs.db
+desktop.ini

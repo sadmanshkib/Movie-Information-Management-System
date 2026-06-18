@@ -1,64 +1,118 @@
-# Movie-Information-Management-System
+# MovieApp
 
-A Java J2EE web application for managing movies, directors, actors, and genres with role-based admin and user interfaces.
+MovieApp is a Java web application for managing movies, actors, directors, genres, and user movie lists. It uses JSP pages, servlets, DAO/service layers, Maven, and an H2 database.
 
 ## Features
 
-- **User Management**: User registration and authentication
-- **Admin Dashboard**: Comprehensive admin panel with statistics and charts
-- **Movie Management**: Add, edit, delete movies with associations
-- **CRUD Operations**: Directors, Actors, and Genres management
-- **Advanced Search**: Search and filter movies by multiple criteria
-- **Global Movie Browsing**: Users can browse all movies and add them to their personal list
-- **Return-to-Origin**: Smart navigation that returns users to the previous page after actions
+- User registration, login, and logout
+- Admin dashboard for managing movies, actors, directors, genres, and users
+- Movie create, update, delete, search, and browse flows
+- User movie list support
+- Servlet filters for login, admin access, and request encoding
 
 ## Tech Stack
 
-- Java J2EE
-- Apache Tomcat
-- Derby Database
-- Bootstrap 5
-- Chart.js
+- Java 11
 - Maven
+- JSP and Java Servlets
+- Tomcat 9 compatible `javax.servlet` APIs
+- H2 Database
+- JSTL
+- BCrypt
+- JJWT
 
 ## Project Structure
 
-```
+```text
 MovieApp/
-├── src/
-│   ├── main/
-│   │   ├── java/com/movieapp/
-│   │   │   ├── dao/          # Data Access Objects interfaces
-│   │   │   ├── daoimpl/      # DAO implementations
-│   │   │   ├── servlet/      # HTTP Servlets
-│   │   │   ├── service/      # Business logic services
-│   │   │   ├── util/         # Utility classes
-│   │   │   └── vo/           # Value Objects
-│   │   └── webapp/           # JSP files and static resources
-│   └── test/
-├── pom.xml                   # Maven configuration
-└── README.md
+|-- pom.xml
+|-- mvnw
+|-- mvnw.cmd
+|-- src/
+|   `-- main/
+|       |-- java/com/movieapp/
+|       |   |-- dao/
+|       |   |-- daoimpl/
+|       |   |-- filter/
+|       |   |-- service/
+|       |   |-- servlet/
+|       |   |-- util/
+|       |   `-- vo/
+|       |-- resources/
+|       |   `-- database.properties
+|       `-- webapp/
+|           |-- WEB-INF/
+|           |   `-- web.xml
+|           |-- admin/
+|           `-- *.jsp
+|-- .gitignore
+|-- LICENSE
+`-- README.md
 ```
 
-## Running the Application
+## Prerequisites
 
-1. Ensure Java JDK 8+ and Maven are installed
-2. Build the project:
-   ```bash
-   mvn clean package
-   ```
-3. Deploy to Apache Tomcat
-4. Access at `http://localhost:8080/MovieApp`
+- JDK 11 or newer
+- Maven, or the included Maven wrapper
+- Apache Tomcat 9 for deployment
 
-## Default Credentials
+## Build
 
-- Admin: credentials set up during DB initialization
-- Users: Register through the user registration page
+On Windows:
+
+```powershell
+.\mvnw.cmd clean package
+```
+
+On macOS/Linux:
+
+```bash
+./mvnw clean package
+```
+
+The WAR file is generated at:
+
+```text
+target/MovieApp.war
+```
+
+## Run
+
+Deploy `target/MovieApp.war` to Tomcat 9, then open:
+
+```text
+http://localhost:8080/MovieApp/
+```
+
+The project also includes the Tomcat Maven plugin configuration. If your local setup supports it, you can run:
+
+```bash
+mvn tomcat7:run
+```
+
+With the current plugin configuration, the app runs at:
+
+```text
+http://localhost:8080/
+```
 
 ## Database
 
-Derby database configured in `WEB-INF/classes/database.properties`
+Database connection settings are stored in:
+
+```text
+src/main/resources/database.properties
+```
+
+Current defaults:
+
+```properties
+driver=org.h2.Driver
+url=jdbc:h2:~/MovieApp;AUTO_SERVER=TRUE
+user=sa
+password=
+```
 
 ## License
 
-This project is for educational purposes.
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
